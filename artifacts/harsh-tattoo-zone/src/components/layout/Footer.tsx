@@ -1,5 +1,5 @@
-import { Instagram, MapPin, Mail, Phone, Clock } from "lucide-react";
 import { Link } from "wouter";
+import { MapPin, Mail, Phone, Clock, Instagram } from "lucide-react";
 
 const INSTAGRAM_URL = "https://www.instagram.com/harshtattoozone?igsh=Nm9kd2RweWZhcWlp";
 const WHATSAPP_URL = "https://wa.me/917559168449";
@@ -13,127 +13,182 @@ function WhatsAppIcon({ size = 18, className = "" }: { size?: number; className?
   );
 }
 
-export function Footer() {
-  return (
-    <footer className="bg-[#050507] border-t border-white/5 pt-20 pb-10">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+function scrollTo(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
-        {/* Brand */}
-        <div>
-          <h3 className="font-serif text-2xl font-bold tracking-[0.2em] text-white mb-2">
-            HARSH
-          </h3>
-          <p className="text-xs tracking-[0.4em] text-zinc-500 font-light mb-6">
-            TATTOO ZONE
+export function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="bg-[#050507] border-t border-white/5">
+      {/* Top strip */}
+      <div className="h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-14">
+
+          {/* Brand */}
+          <div className="lg:col-span-1">
+            <Link href="/" className="inline-block mb-5">
+              <div className="font-serif text-2xl font-black tracking-[0.2em] text-white">HARSH</div>
+              <div className="text-[0.6rem] tracking-[0.45em] text-zinc-500 uppercase">Tattoo Zone</div>
+            </Link>
+            <p className="text-zinc-500 text-sm leading-relaxed mb-6 max-w-xs">
+              Premium custom tattooing in Naigaon East. We transform your ideas into timeless
+              body art. Open daily 10 AM – 10 PM.
+            </p>
+            <div className="flex gap-3">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                title="@harshtattoozone on Instagram"
+                className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white transition-all duration-300 hover:shadow-md"
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.background = "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.05)";
+                }}
+              >
+                <Instagram size={17} />
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                title="WhatsApp us"
+                className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 hover:bg-[#25D366] hover:text-white transition-all duration-300"
+              >
+                <WhatsAppIcon size={17} />
+              </a>
+              <a
+                href="mailto:harshtattoozone77@gmail.com"
+                title="Email us"
+                className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-zinc-400 hover:bg-primary hover:text-white transition-all duration-300"
+              >
+                <Mail size={17} />
+              </a>
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <div>
+            <h4 className="text-white text-xs font-bold tracking-[0.3em] uppercase mb-6">Navigate</h4>
+            <ul className="space-y-3">
+              <li>
+                <Link href="/" className="text-zinc-500 hover:text-primary text-sm transition-colors duration-200">
+                  Home
+                </Link>
+              </li>
+              {[
+                { label: "Services", id: "services" },
+                { label: "Gallery", id: "gallery" },
+                { label: "Instagram", id: "instagram" },
+                { label: "Contact & Map", id: "contact" },
+              ].map((item) => (
+                <li key={item.id}>
+                  <button
+                    onClick={() => scrollTo(item.id)}
+                    className="text-zinc-500 hover:text-primary text-sm transition-colors duration-200 cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+              <li>
+                <Link href="/book" className="text-primary hover:text-white text-sm transition-colors duration-200 font-medium">
+                  Book Appointment →
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h4 className="text-white text-xs font-bold tracking-[0.3em] uppercase mb-6">Services</h4>
+            <ul className="space-y-3">
+              {["Custom Design", "Realism & Portraits", "Cover-Up", "Geometric & Mandala", "Fine Line & Script", "Tribal"].map((s) => (
+                <li key={s}>
+                  <Link href="/book" className="text-zinc-500 hover:text-primary text-sm transition-colors duration-200">
+                    {s}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="text-white text-xs font-bold tracking-[0.3em] uppercase mb-6">Contact</h4>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <MapPin size={16} className="text-primary shrink-0 mt-0.5" />
+                <a
+                  href="https://maps.google.com/?q=Naigaon+East+Vasai-Virar+Maharashtra+401208"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-zinc-500 text-sm leading-relaxed hover:text-white transition-colors"
+                >
+                  Shop No.1, Wakipada, Chandika Niwas, Opp Naka, Naigaon East, Vasai-Virar, Maharashtra 401208
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Clock size={16} className="text-primary shrink-0" />
+                <span className="text-zinc-500 text-sm">10 AM – 10 PM · Daily</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone size={16} className="text-primary shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-1">
+                  <a href="tel:+917559168449" className="text-zinc-500 text-sm hover:text-white transition-colors">
+                    {PHONE_NUMBER}
+                  </a>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#25D366] text-xs hover:text-white transition-colors flex items-center gap-1"
+                  >
+                    <WhatsAppIcon size={11} /> WhatsApp
+                  </a>
+                </div>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail size={16} className="text-primary shrink-0" />
+                <a href="mailto:harshtattoozone77@gmail.com" className="text-zinc-500 text-xs hover:text-primary transition-colors break-all">
+                  harshtattoozone77@gmail.com
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-zinc-700 text-xs tracking-widest uppercase">
+            &copy; {year} Harsh Tattoo Zone. All Rights Reserved.
           </p>
-          <p className="text-zinc-400 text-sm leading-relaxed max-w-sm mb-6">
-            Premium custom tattooing in Naigaon East. We transform your ideas into timeless body art. Specializing in realism, traditional, and custom designs.
-          </p>
-          <div className="flex gap-4">
+          <div className="flex items-center gap-6">
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              title="Follow us on Instagram @harshtattoozone"
-              className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white transition-all duration-300"
-              style={{ background: undefined }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.05)";
-              }}
+              className="flex items-center gap-1.5 text-zinc-700 hover:text-zinc-400 text-xs transition-colors"
             >
-              <Instagram size={18} />
+              <Instagram size={13} /> @harshtattoozone
             </a>
             <a
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              title="Chat on WhatsApp"
-              className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 hover:bg-[#25D366] hover:text-white transition-all duration-300"
+              className="flex items-center gap-1.5 text-zinc-700 hover:text-[#25D366] text-xs transition-colors"
             >
-              <WhatsAppIcon size={18} />
-            </a>
-            <a
-              href="mailto:harshtattoozone77@gmail.com"
-              title="Email us"
-              className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 hover:bg-primary hover:text-white transition-all duration-300"
-            >
-              <Mail size={18} />
+              <WhatsAppIcon size={13} /> +91 75591 68449
             </a>
           </div>
-          <p className="text-zinc-600 text-xs mt-4">
-            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="hover:text-zinc-400 transition-colors">
-              @harshtattoozone
-            </a>
-          </p>
         </div>
-
-        {/* Quick Links */}
-        <div>
-          <h4 className="text-white font-serif tracking-widest uppercase mb-6 text-sm">Explore</h4>
-          <ul className="space-y-4">
-            <li><Link href="/" className="text-zinc-400 hover:text-primary text-sm transition-colors">Studio</Link></li>
-            <li><Link href="/#services" className="text-zinc-400 hover:text-primary text-sm transition-colors">Services</Link></li>
-            <li><Link href="/#gallery" className="text-zinc-400 hover:text-primary text-sm transition-colors">Gallery</Link></li>
-            <li>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-primary text-sm transition-colors flex items-center gap-1.5">
-                <Instagram size={14} /> Instagram Photos
-              </a>
-            </li>
-            <li><Link href="/book" className="text-zinc-400 hover:text-primary text-sm transition-colors">Book Appointment</Link></li>
-          </ul>
-        </div>
-
-        {/* Contact Info */}
-        <div>
-          <h4 className="text-white font-serif tracking-widest uppercase mb-6 text-sm">Contact</h4>
-          <ul className="space-y-5">
-            <li className="flex items-start gap-3 text-zinc-400 text-sm">
-              <MapPin size={18} className="text-primary shrink-0 mt-0.5" />
-              <span>Shop No.1, Wakipada, Chandika Niwas, Opp Naka, Naigaon East, Vasai-Virar, Bapane, Maharashtra 401208, India</span>
-            </li>
-            <li className="flex items-center gap-3 text-zinc-400 text-sm">
-              <Clock size={18} className="text-primary shrink-0" />
-              <span>10:00 AM – 10:00 PM (Daily)</span>
-            </li>
-            <li className="flex items-start gap-3 text-zinc-400 text-sm">
-              <Phone size={18} className="text-primary shrink-0 mt-0.5" />
-              <div className="flex flex-col gap-1.5">
-                <a href="tel:+917559168449" className="hover:text-primary transition-colors">{PHONE_NUMBER}</a>
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#25D366] hover:text-white transition-colors text-xs"
-                >
-                  <WhatsAppIcon size={13} /> WhatsApp
-                </a>
-              </div>
-            </li>
-            <li className="flex items-center gap-3 text-zinc-400 text-sm">
-              <Mail size={18} className="text-primary shrink-0" />
-              <a href="mailto:harshtattoozone77@gmail.com" className="hover:text-primary transition-colors break-all">
-                harshtattoozone77@gmail.com
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 md:px-12 border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-zinc-600 text-xs tracking-widest">
-          &copy; {new Date().getFullYear()} HARSH TATTOO ZONE. ALL RIGHTS RESERVED.
-        </p>
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 text-zinc-600 hover:text-zinc-400 text-xs transition-colors"
-        >
-          <Instagram size={14} /> @harshtattoozone
-        </a>
       </div>
     </footer>
   );

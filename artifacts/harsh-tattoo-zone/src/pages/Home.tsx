@@ -1,10 +1,15 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, ChevronRight, PenTool, Focus, PaintBucket, Clock, MapPin, Phone, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  ArrowRight, ChevronRight, PenTool, Focus, PaintBucket,
+  Clock, MapPin, Phone, Mail, Star, X, ZoomIn, Shield, Award, Heart,
+} from "lucide-react";
 
 const INSTAGRAM_URL = "https://www.instagram.com/harshtattoozone?igsh=Nm9kd2RweWZhcWlp";
 const WHATSAPP_URL = "https://wa.me/917559168449";
 const PHONE_NUMBER = "+91 75591 68449";
+const STUDIO_EMAIL = "harshtattoozone77@gmail.com";
 
 function InstagramIcon({ size = 24, className = "" }: { size?: number; className?: string }) {
   return (
@@ -22,325 +27,654 @@ function WhatsAppIcon({ size = 24, className = "" }: { size?: number; className?
   );
 }
 
-export default function Home() {
-  const services = [
-    {
-      title: "Custom Design",
-      desc: "Unique artwork tailored exclusively to your body and vision.",
-      icon: <PenTool size={32} className="text-primary mb-6" />
-    },
-    {
-      title: "Realism",
-      desc: "Hyper-realistic portraits and nature designs with stunning detail.",
-      icon: <Focus size={32} className="text-primary mb-6" />
-    },
-    {
-      title: "Cover Ups",
-      desc: "Expert transformation of old tattoos into beautiful new artwork.",
-      icon: <PaintBucket size={32} className="text-primary mb-6" />
-    }
-  ];
+const GALLERY_IMAGES = [
+  {
+    src: "https://images.unsplash.com/photo-1598371839696-5e5bb00b059f?q=80&w=900&auto=format&fit=crop",
+    label: "Blackwork Sleeve",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?q=80&w=900&auto=format&fit=crop",
+    label: "Geometric Design",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1560707854-fb9a10efa810?q=80&w=900&auto=format&fit=crop",
+    label: "Traditional Style",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1588602061214-7a91bfec7968?q=80&w=900&auto=format&fit=crop",
+    label: "Realism Portrait",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1621360841013-c76831f47f2d?q=80&w=900&auto=format&fit=crop",
+    label: "Fine Line Art",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1583002621008-8e6f1fbf0465?q=80&w=900&auto=format&fit=crop",
+    label: "Custom Design",
+  },
+];
 
-  const gallery = [
-    "https://images.unsplash.com/photo-1598371839696-5e5bb00b059f?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1560707854-fb9a10efa810?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1588602061214-7a91bfec7968?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1621360841013-c76831f47f2d?q=80&w=800&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1583002621008-8e6f1fbf0465?q=80&w=800&auto=format&fit=crop"
-  ];
+const INSTAGRAM_PREVIEW_IMAGES = [
+  "https://images.unsplash.com/photo-1519460183902-01fbb28a90a5?q=80&w=400&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=400&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?q=80&w=400&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1604881991720-f91add269bed?q=80&w=400&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1559628233-100c798642fd?q=80&w=400&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1612521564730-62fc7691cd85?q=80&w=400&auto=format&fit=crop",
+];
 
-  const fadeIn = {
-    initial: { opacity: 0, y: 30 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
-    transition: { duration: 0.8, ease: "easeOut" }
-  };
+const TESTIMONIALS = [
+  {
+    name: "Rohan Mehta",
+    text: "Harsh bhai is an absolute master. Got my sleeve done here — cleanest lines I've ever seen. The studio is hygienic and the vibe is great. 10/10 would recommend to anyone!",
+    rating: 5,
+    tag: "Full Sleeve",
+  },
+  {
+    name: "Priya Sharma",
+    text: "I was nervous about getting my first tattoo but they made me so comfortable. The design came out even better than what I had imagined. Brilliant artist!",
+    rating: 5,
+    tag: "First Tattoo",
+  },
+  {
+    name: "Aniket Patil",
+    text: "Came in for a cover-up of an old tattoo I hated. Walked out with a piece I'm absolutely in love with. Very skilled and patient artist. Highly recommended!",
+    rating: 5,
+    tag: "Cover-Up",
+  },
+];
+
+const SERVICES = [
+  {
+    title: "Custom Design",
+    desc: "Unique artwork crafted exclusively for your body. Every piece is a one-of-a-kind collaboration between you and our artist.",
+    icon: <PenTool size={28} className="text-primary" />,
+  },
+  {
+    title: "Realism & Portraits",
+    desc: "Hyper-realistic portraits, animals, and nature scenes rendered with photographic precision and stunning detail.",
+    icon: <Focus size={28} className="text-primary" />,
+  },
+  {
+    title: "Cover-Up Expert",
+    desc: "Transform an old tattoo you no longer love into beautiful, fresh artwork. Our expert cover-up techniques are seamless.",
+    icon: <PaintBucket size={28} className="text-primary" />,
+  },
+  {
+    title: "Geometric & Mandala",
+    desc: "Precision geometric patterns and mandala designs that flow perfectly with the natural curves of your body.",
+    icon: <Award size={28} className="text-primary" />,
+  },
+  {
+    title: "Fine Line & Script",
+    desc: "Delicate fine-line work and elegant lettering — from minimalist designs to complex illustrative styles.",
+    icon: <Heart size={28} className="text-primary" />,
+  },
+  {
+    title: "Safe & Hygienic",
+    desc: "We use only single-use needles, premium inks, and maintain strict sterilization protocols for your complete safety.",
+    icon: <Shield size={28} className="text-primary" />,
+  },
+];
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.7, ease: "easeOut" },
+};
+
+function Lightbox({ images, index, onClose, onNext, onPrev }: {
+  images: typeof GALLERY_IMAGES;
+  index: number;
+  onClose: () => void;
+  onNext: () => void;
+  onPrev: () => void;
+}) {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") onNext();
+      if (e.key === "ArrowLeft") onPrev();
+    };
+    window.addEventListener("keydown", handleKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose, onNext, onPrev]);
 
   return (
-    <div className="bg-background min-h-screen">
-      {/* HERO SECTION */}
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        transition={{ duration: 0.25 }}
+        className="relative max-w-3xl max-h-[85vh] w-full"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <img
+          src={images[index].src}
+          alt={images[index].label}
+          className="w-full h-full object-contain rounded-xl"
+          style={{ maxHeight: "75vh" }}
+        />
+        <div className="absolute bottom-0 left-0 right-0 text-center p-4">
+          <span className="inline-block bg-black/60 backdrop-blur-sm text-white text-sm px-4 py-2 rounded-full tracking-widest uppercase border border-white/10">
+            {images[index].label}
+          </span>
+        </div>
+        <button
+          onClick={onClose}
+          className="absolute -top-4 -right-4 w-10 h-10 bg-white/10 hover:bg-primary rounded-full flex items-center justify-center text-white transition-colors duration-200 border border-white/10"
+        >
+          <X size={18} />
+        </button>
+        <button
+          onClick={onPrev}
+          className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/60 hover:bg-primary rounded-full flex items-center justify-center text-white transition-colors duration-200 border border-white/10"
+        >
+          <ChevronRight size={20} className="rotate-180" />
+        </button>
+        <button
+          onClick={onNext}
+          className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/60 hover:bg-primary rounded-full flex items-center justify-center text-white transition-colors duration-200 border border-white/10"
+        >
+          <ChevronRight size={20} />
+        </button>
+        <p className="text-center text-zinc-600 text-xs mt-3 tracking-widest">
+          {index + 1} / {images.length} — Press ESC to close, ← → to navigate
+        </p>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+export default function Home() {
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const id = hash.replace("#", "");
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, []);
+
+  const openLightbox = (idx: number) => setLightboxIdx(idx);
+  const closeLightbox = () => setLightboxIdx(null);
+  const nextImg = () => setLightboxIdx((i) => (i !== null ? (i + 1) % GALLERY_IMAGES.length : 0));
+  const prevImg = () => setLightboxIdx((i) => (i !== null ? (i - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length : 0));
+
+  return (
+    <div className="bg-background min-h-screen overflow-x-hidden">
+
+      {/* ── HERO ── */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
-            src={`${import.meta.env.BASE_URL}images/hero-bg.png`}
-            alt="Harsh Tattoo Zone Studio"
-            className="w-full h-full object-cover object-center opacity-40 scale-105"
+            src="https://images.unsplash.com/photo-1598371839696-5e5bb00b059f?q=80&w=1920&auto=format&fit=crop"
+            alt="Tattoo studio"
+            className="w-full h-full object-cover object-center opacity-30 scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background"></div>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.8)_100%)]"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/70 to-background" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.7)_100%)]" />
         </div>
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
           >
-            <h2 className="text-primary text-sm md:text-base font-bold tracking-[0.5em] uppercase mb-6">
+            <motion.span
+              initial={{ opacity: 0, letterSpacing: "0.2em" }}
+              animate={{ opacity: 1, letterSpacing: "0.5em" }}
+              transition={{ duration: 1, delay: 0.1 }}
+              className="inline-block text-primary text-xs font-bold tracking-[0.5em] uppercase mb-7"
+            >
               Welcome to the Zone
-            </h2>
-            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-black text-white leading-tight tracking-tight mb-8 drop-shadow-2xl">
-              INK WITH <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-rose-600">SOUL</span>
+            </motion.span>
+            <h1 className="font-serif text-6xl md:text-8xl lg:text-9xl font-black text-white leading-none tracking-tight mb-8 drop-shadow-2xl">
+              INK WITH{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-rose-500 to-rose-700">
+                SOUL
+              </span>
             </h1>
-            <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+            <p className="text-zinc-300 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed">
               Premium custom tattooing in Naigaon East. We turn your vision into
               timeless, masterful body art that demands attention.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/book"
-                className="group relative px-8 py-4 bg-primary text-white font-medium tracking-widest uppercase text-sm flex items-center gap-3 overflow-hidden rounded-sm"
+                className="group relative px-9 py-4 bg-primary text-white font-bold tracking-[0.2em] uppercase text-sm flex items-center gap-3 overflow-hidden rounded-lg shadow-[0_0_30px_rgba(225,29,72,0.3)] hover:shadow-[0_0_50px_rgba(225,29,72,0.5)] transition-all duration-300"
               >
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"></div>
+                <span className="absolute inset-0 bg-white/15 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
                 <span className="relative z-10">Book Appointment</span>
-                <ArrowRight size={18} className="relative z-10 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight size={18} className="relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
               </Link>
               <a
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="px-8 py-4 bg-transparent border border-white/20 text-white font-medium tracking-widest uppercase text-sm hover:bg-white/5 transition-all duration-300 rounded-sm flex items-center gap-2"
+                className="px-9 py-4 border border-white/20 text-white font-medium tracking-[0.2em] uppercase text-sm hover:border-white/50 hover:bg-white/5 transition-all duration-300 rounded-lg flex items-center gap-2"
               >
-                <InstagramIcon size={18} />
+                <InstagramIcon size={17} />
                 @harshtattoozone
               </a>
             </div>
           </motion.div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 1 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-zinc-600 text-xs tracking-[0.3em] uppercase">Scroll</span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+            className="w-px h-10 bg-gradient-to-b from-primary/60 to-transparent"
+          />
+        </motion.div>
       </section>
 
-      {/* SERVICES SECTION */}
+      {/* ── STATS BAR ── */}
+      <section className="bg-[#0a0a0c] border-y border-white/5 py-8">
+        <div className="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          {[
+            { num: "500+", label: "Tattoos Done" },
+            { num: "8+", label: "Years of Experience" },
+            { num: "10 AM–10 PM", label: "Open Daily" },
+            { num: "100%", label: "Custom Designs" },
+          ].map((stat) => (
+            <motion.div key={stat.label} {...fadeInUp}>
+              <p className="text-3xl font-serif font-black text-primary mb-1">{stat.num}</p>
+              <p className="text-xs text-zinc-500 tracking-widest uppercase">{stat.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── SERVICES ── */}
       <section id="services" className="py-32 relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <motion.div {...fadeIn} className="text-center mb-20">
-            <h2 className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4">Our Expertise</h2>
-            <h3 className="font-serif text-4xl md:text-5xl text-white">WORLD-CLASS TATTOOING</h3>
+          <motion.div {...fadeInUp} className="text-center mb-20">
+            <span className="text-primary text-xs font-bold tracking-[0.4em] uppercase">Our Expertise</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-white mt-4">WHAT WE DO BEST</h2>
+            <p className="text-zinc-500 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
+              Every tattoo is a deeply personal piece. We specialize in a wide range of styles
+              to bring your exact vision to life.
+            </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {services.map((service, idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SERVICES.map((svc, idx) => (
               <motion.div
-                key={idx}
+                key={svc.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.2 }}
-                className="group p-10 bg-white/[0.02] border border-white/5 hover:border-primary/50 transition-all duration-500 rounded-lg hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(225,29,72,0.1)] relative overflow-hidden"
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="group relative p-8 bg-white/[0.02] border border-white/5 hover:border-primary/40 rounded-xl hover:-translate-y-1 hover:shadow-[0_8px_40px_rgba(225,29,72,0.1)] transition-all duration-400 cursor-default"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl" />
                 <div className="relative z-10">
-                  {service.icon}
-                  <h4 className="text-xl font-serif text-white mb-4 tracking-wide">{service.title}</h4>
-                  <p className="text-zinc-400 leading-relaxed mb-8">{service.desc}</p>
-                  <Link href="/book" className="inline-flex items-center text-sm tracking-widest uppercase text-white group-hover:text-primary transition-colors">
-                    Book Now <ChevronRight size={16} className="ml-1" />
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors duration-300">
+                    {svc.icon}
+                  </div>
+                  <h3 className="text-lg font-serif text-white mb-3 tracking-wide">{svc.title}</h3>
+                  <p className="text-zinc-500 text-sm leading-relaxed mb-5">{svc.desc}</p>
+                  <Link
+                    href="/book"
+                    className="inline-flex items-center gap-1.5 text-xs tracking-widest uppercase text-zinc-500 group-hover:text-primary transition-colors duration-300 font-medium"
+                  >
+                    Book This Style <ChevronRight size={14} />
                   </Link>
                 </div>
               </motion.div>
             ))}
           </div>
+
+          <motion.div {...fadeInUp} className="text-center mt-14">
+            <Link
+              href="/book"
+              className="inline-flex items-center gap-3 px-10 py-4 bg-primary/10 border border-primary/40 text-primary font-bold tracking-[0.2em] uppercase text-sm rounded-xl hover:bg-primary hover:text-white transition-all duration-300 hover:shadow-[0_0_30px_rgba(225,29,72,0.3)]"
+            >
+              Book Your Appointment <ArrowRight size={16} />
+            </Link>
+          </motion.div>
         </div>
       </section>
 
-      {/* GALLERY SECTION */}
+      {/* ── GALLERY ── */}
       <section id="gallery" className="py-20 bg-[#050507]">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <motion.div {...fadeIn} className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <motion.div {...fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
             <div>
-              <h2 className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4">Portfolio</h2>
-              <h3 className="font-serif text-4xl md:text-5xl text-white">RECENT WORK</h3>
+              <span className="text-primary text-xs font-bold tracking-[0.4em] uppercase">Portfolio</span>
+              <h2 className="font-serif text-4xl md:text-5xl text-white mt-3">RECENT WORK</h2>
             </div>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              className="text-sm tracking-widest uppercase text-zinc-400 hover:text-primary flex items-center gap-2 transition-colors"
+              className="flex items-center gap-2 text-sm tracking-widest uppercase text-zinc-400 hover:text-primary transition-colors duration-300 group"
             >
               <InstagramIcon size={16} />
-              Follow @harshtattoozone <ArrowRight size={16} />
+              See Full Portfolio
+              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </a>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {gallery.map((img, idx) => (
-              <motion.div
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {GALLERY_IMAGES.map((img, idx) => (
+              <motion.button
                 key={idx}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="aspect-square overflow-hidden group rounded-sm relative"
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className="aspect-square overflow-hidden group rounded-xl relative focus:outline-none focus:ring-2 focus:ring-primary"
+                onClick={() => openLightbox(idx)}
+                aria-label={`View ${img.label}`}
               >
                 <img
-                  src={img}
-                  alt="Tattoo Work"
-                  className="w-full h-full object-cover group-hover:scale-110 group-hover:rotate-1 transition-transform duration-700 ease-out"
+                  src={img.src}
+                  alt={img.label}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <span className="text-white tracking-widest uppercase text-sm border border-white/30 px-6 py-2">View</span>
+                <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-3 rounded-xl">
+                  <ZoomIn size={28} className="text-white" />
+                  <span className="text-white text-xs tracking-[0.2em] uppercase font-medium">{img.label}</span>
                 </div>
-              </motion.div>
+              </motion.button>
             ))}
           </div>
+
+          <motion.p {...fadeInUp} className="text-center text-zinc-600 text-xs mt-6 tracking-widest uppercase">
+            Click any image to view full size · Follow us on{" "}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-primary hover:text-white transition-colors">
+              Instagram
+            </a>{" "}
+            for more work
+          </motion.p>
         </div>
       </section>
 
-      {/* INSTAGRAM SECTION */}
+      {/* ── INSTAGRAM ── */}
       <section id="instagram" className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1a0010] via-background to-[#0d001a] opacity-80"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#1a0010] via-background to-[#0d001a] opacity-90" />
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-          <motion.div {...fadeIn}>
+          <motion.div {...fadeInUp}>
             <div className="flex items-center justify-center mb-6">
-              <div className="w-16 h-16 rounded-2xl flex items-center justify-center" style={{ background: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)" }}>
-                <InstagramIcon size={32} className="text-white" />
+              <div
+                className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg"
+                style={{ background: "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" }}
+              >
+                <InstagramIcon size={30} className="text-white" />
               </div>
             </div>
-            <h2 className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4">Social</h2>
-            <h3 className="font-serif text-4xl md:text-5xl text-white mb-4">@harshtattoozone</h3>
-            <p className="text-zinc-400 text-lg mb-10 max-w-xl mx-auto font-light">
-              Follow us on Instagram to see our latest tattoo work, behind-the-scenes, and fresh designs straight from the studio.
+            <span className="text-primary text-xs font-bold tracking-[0.4em] uppercase">Follow Us</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-white mt-3 mb-4">@harshtattoozone</h2>
+            <p className="text-zinc-400 max-w-lg mx-auto leading-relaxed mb-10">
+              Stay updated with our freshest tattoo work, studio moments, and flash designs.
+              Follow us for daily ink inspiration.
             </p>
 
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-3 px-10 py-4 text-white font-bold tracking-[0.15em] uppercase text-sm rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(225,29,72,0.4)]"
-              style={{ background: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)" }}
+              className="inline-flex items-center gap-3 px-8 py-4 text-white font-bold tracking-[0.15em] uppercase text-sm rounded-full hover:scale-105 hover:shadow-[0_0_40px_rgba(225,29,72,0.4)] transition-all duration-300"
+              style={{ background: "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" }}
             >
               <InstagramIcon size={20} />
-              View Instagram Photos
+              Follow on Instagram
             </a>
 
             <div className="mt-12 grid grid-cols-3 sm:grid-cols-6 gap-2 max-w-3xl mx-auto">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
+              {INSTAGRAM_PREVIEW_IMAGES.map((img, i) => (
                 <a
                   key={i}
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="aspect-square rounded-lg overflow-hidden group relative border border-white/5 hover:border-white/20 transition-all duration-300"
-                  style={{ background: "linear-gradient(135deg, #1a0010, #0d001a)" }}
+                  className="aspect-square rounded-xl overflow-hidden group relative border border-white/5 hover:border-white/30 transition-all duration-300"
                 >
-                  <div className="w-full h-full flex items-center justify-center opacity-30 group-hover:opacity-60 transition-opacity duration-300">
-                    <InstagramIcon size={24} className="text-white" />
-                  </div>
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="text-white text-xs tracking-widest uppercase">View</span>
+                  <img
+                    src={img}
+                    alt="Instagram post"
+                    loading="lazy"
+                    className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl">
+                    <InstagramIcon size={18} className="text-white" />
                   </div>
                 </a>
               ))}
             </div>
-            <p className="text-zinc-600 text-xs mt-4 tracking-wide">Tap any tile to browse our Instagram photos</p>
+            <p className="text-zinc-600 text-xs mt-4 tracking-wide">Tap to view our Instagram</p>
           </motion.div>
         </div>
       </section>
 
-      {/* CONTACT & MAP SECTION */}
-      <section id="contact" className="py-32 relative">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <motion.div {...fadeIn}>
-            <h2 className="text-primary text-xs font-bold tracking-[0.3em] uppercase mb-4">Location</h2>
-            <h3 className="font-serif text-4xl md:text-5xl text-white mb-8">FIND THE STUDIO</h3>
-
-            <div className="space-y-8 mb-12">
-              <div className="flex items-start gap-4">
-                <MapPin size={20} className="text-primary shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-white uppercase tracking-widest text-sm mb-2">Address</h4>
-                  <p className="text-zinc-400 leading-relaxed">
-                    Shop No.1, Wakipada, Chandika Niwas,<br />
-                    Opp Naka, Naigaon East, Vasai-Virar,<br />
-                    Bapane, Maharashtra 401208, India
-                  </p>
+      {/* ── TESTIMONIALS ── */}
+      <section className="py-24 bg-[#050507]">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <motion.div {...fadeInUp} className="text-center mb-16">
+            <span className="text-primary text-xs font-bold tracking-[0.4em] uppercase">Client Love</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-white mt-4">WHAT CLIENTS SAY</h2>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {TESTIMONIALS.map((t, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.15 }}
+                className="bg-white/[0.02] border border-white/5 rounded-xl p-7 hover:border-primary/20 transition-all duration-300"
+              >
+                <div className="flex gap-1 mb-4">
+                  {Array.from({ length: t.rating }).map((_, i) => (
+                    <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
+                  ))}
                 </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <Clock size={20} className="text-primary shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-white uppercase tracking-widest text-sm mb-2">Studio Hours</h4>
-                  <p className="text-zinc-400">10:00 AM – 10:00 PM (Daily)</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <Phone size={20} className="text-primary shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-white uppercase tracking-widest text-sm mb-2">Call / WhatsApp</h4>
-                  <div className="flex flex-col gap-2">
-                    <a href={`tel:+917559168449`} className="text-zinc-400 hover:text-primary transition-colors">
-                      {PHONE_NUMBER}
-                    </a>
-                    <a
-                      href={WHATSAPP_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] rounded-full text-sm font-medium hover:bg-[#25D366]/20 transition-all duration-300 w-fit"
-                    >
-                      <WhatsAppIcon size={16} />
-                      Message on WhatsApp
-                    </a>
+                <p className="text-zinc-300 text-sm leading-relaxed mb-6 italic">"{t.text}"</p>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-white font-semibold text-sm">{t.name}</p>
                   </div>
+                  <span className="text-xs bg-primary/10 text-primary border border-primary/20 px-3 py-1 rounded-full tracking-wide">
+                    {t.tag}
+                  </span>
                 </div>
-              </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <div className="flex items-start gap-4">
-                <Mail size={20} className="text-primary shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-white uppercase tracking-widest text-sm mb-2">Email</h4>
-                  <a href="mailto:harshtattoozone77@gmail.com" className="text-primary hover:text-white transition-colors">
-                    harshtattoozone77@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <InstagramIcon size={20} className="text-primary shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-white uppercase tracking-widest text-sm mb-2">Instagram</h4>
-                  <a
-                    href={INSTAGRAM_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-zinc-400 hover:text-primary transition-colors"
-                  >
-                    @harshtattoozone
-                  </a>
-                </div>
-              </div>
-            </div>
-
+      {/* ── CTA BAND ── */}
+      <section className="py-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-rose-950/40 via-background to-rose-950/40" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(225,29,72,0.1)_0%,transparent_70%)]" />
+        <motion.div
+          {...fadeInUp}
+          className="relative z-10 max-w-3xl mx-auto px-6 text-center"
+        >
+          <h2 className="font-serif text-4xl md:text-5xl text-white mb-4">
+            Ready to Get Inked?
+          </h2>
+          <p className="text-zinc-400 mb-10 text-base leading-relaxed max-w-xl mx-auto">
+            Book your appointment online in minutes, or reach out directly on WhatsApp.
+            We're open every day from 10 AM to 10 PM.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/book"
-              className="inline-block px-8 py-4 bg-primary/10 border border-primary text-primary font-medium tracking-widest uppercase text-sm hover:bg-primary hover:text-white transition-all duration-300 rounded-sm"
+              className="inline-flex items-center gap-3 px-10 py-4 bg-primary text-white font-bold tracking-[0.2em] uppercase text-sm rounded-xl hover:bg-rose-700 transition-all duration-300 shadow-[0_0_30px_rgba(225,29,72,0.3)] hover:shadow-[0_0_50px_rgba(225,29,72,0.5)]"
             >
-              Book Your Spot
+              Book Your Appointment <ArrowRight size={16} />
             </Link>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 px-10 py-4 bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] font-bold tracking-[0.2em] uppercase text-sm rounded-xl hover:bg-[#25D366] hover:text-white transition-all duration-300"
+            >
+              <WhatsAppIcon size={18} /> WhatsApp Us
+            </a>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* ── CONTACT & MAP ── */}
+      <section id="contact" className="py-32 bg-[#050507] relative">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <motion.div {...fadeInUp} className="text-center mb-16">
+            <span className="text-primary text-xs font-bold tracking-[0.4em] uppercase">Location</span>
+            <h2 className="font-serif text-4xl md:text-5xl text-white mt-4">FIND THE STUDIO</h2>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="h-[500px] w-full rounded-xl overflow-hidden border border-white/10 shadow-[0_0_40px_rgba(0,0,0,0.5)] relative"
-          >
-            <div className="absolute inset-0 pointer-events-none border border-white/5 rounded-xl z-10 box-border mix-blend-overlay"></div>
-            <iframe
-              src="https://maps.google.com/maps?q=Shop%20No.1%2C%20Wakipada%2C%20Chandika%20Niwas%2C%20Opp%20Naka%2C%20Naigaon%20East%2C%20Vasai-Virar%2C%20Bapane%2C%20Maharashtra%20401208%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="100%"
-              style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) contrast(100%)" }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Harsh Tattoo Zone Location"
-            ></iframe>
-          </motion.div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="space-y-6"
+            >
+              {/* Info Cards */}
+              {[
+                {
+                  icon: <MapPin size={20} className="text-primary shrink-0" />,
+                  title: "Address",
+                  content: (
+                    <a
+                      href="https://maps.google.com/?q=Shop+No.1,+Wakipada,+Chandika+Niwas,+Opp+Naka,+Naigaon+East,+Vasai-Virar,+Maharashtra+401208"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-zinc-400 text-sm leading-relaxed hover:text-white transition-colors"
+                    >
+                      Shop No.1, Wakipada, Chandika Niwas,<br />
+                      Opp Naka, Naigaon East, Vasai-Virar,<br />
+                      Bapane, Maharashtra 401208, India
+                    </a>
+                  ),
+                },
+                {
+                  icon: <Clock size={20} className="text-primary shrink-0" />,
+                  title: "Studio Hours",
+                  content: <span className="text-zinc-400 text-sm">10:00 AM – 10:00 PM, Open Daily (7 days a week)</span>,
+                },
+                {
+                  icon: <Phone size={20} className="text-primary shrink-0" />,
+                  title: "Call / WhatsApp",
+                  content: (
+                    <div className="flex flex-col gap-2">
+                      <a href="tel:+917559168449" className="text-zinc-400 text-sm hover:text-white transition-colors">
+                        {PHONE_NUMBER}
+                      </a>
+                      <a
+                        href={WHATSAPP_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] rounded-full text-sm font-medium hover:bg-[#25D366] hover:text-white transition-all duration-300 w-fit"
+                      >
+                        <WhatsAppIcon size={15} /> Message on WhatsApp
+                      </a>
+                    </div>
+                  ),
+                },
+                {
+                  icon: <Mail size={20} className="text-primary shrink-0" />,
+                  title: "Email",
+                  content: (
+                    <a href={`mailto:${STUDIO_EMAIL}`} className="text-primary hover:text-white transition-colors text-sm">
+                      {STUDIO_EMAIL}
+                    </a>
+                  ),
+                },
+                {
+                  icon: <InstagramIcon size={20} className="text-primary shrink-0" />,
+                  title: "Instagram",
+                  content: (
+                    <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="text-zinc-400 hover:text-primary transition-colors text-sm">
+                      @harshtattoozone
+                    </a>
+                  ),
+                },
+              ].map((item, i) => (
+                <div key={i} className="flex items-start gap-4 p-5 bg-white/[0.02] border border-white/5 rounded-xl hover:border-white/10 transition-colors">
+                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <p className="text-white text-xs font-bold tracking-[0.2em] uppercase mb-1.5">{item.title}</p>
+                    {item.content}
+                  </div>
+                </div>
+              ))}
+
+              <Link
+                href="/book"
+                className="flex items-center justify-center gap-3 w-full py-4 bg-primary/10 border border-primary text-primary font-bold tracking-[0.2em] uppercase text-sm rounded-xl hover:bg-primary hover:text-white transition-all duration-300 hover:shadow-[0_0_30px_rgba(225,29,72,0.3)]"
+              >
+                Book Your Appointment <ArrowRight size={16} />
+              </Link>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(0,0,0,0.6)] h-[520px]"
+            >
+              <iframe
+                src="https://maps.google.com/maps?q=Naigaon+East+Vasai-Virar+Maharashtra+401208&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) contrast(90%) brightness(0.9)" }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Harsh Tattoo Zone Location"
+              />
+            </motion.div>
+          </div>
         </div>
       </section>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightboxIdx !== null && (
+          <Lightbox
+            images={GALLERY_IMAGES}
+            index={lightboxIdx}
+            onClose={closeLightbox}
+            onNext={nextImg}
+            onPrev={prevImg}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
