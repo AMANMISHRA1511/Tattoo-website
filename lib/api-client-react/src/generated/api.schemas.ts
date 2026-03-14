@@ -8,3 +8,37 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface CreateBookingRequest {
+  /** Customer full name */
+  name: string;
+  /** Customer phone number */
+  phone: string;
+  /** Customer email address */
+  email?: string;
+  /** Preferred appointment date (YYYY-MM-DD) */
+  date: string;
+  /** Preferred appointment time */
+  time?: string;
+  /** Type or style of tattoo */
+  tattooStyle: string;
+  /** Body part for the tattoo */
+  bodyPart?: string;
+  /** Approximate size of tattoo */
+  size?: string;
+  /** Description of the tattoo design */
+  description: string;
+  /** Optional reference image URL or description */
+  referenceImage?: string;
+}
+
+export interface BookingResponse {
+  success: boolean;
+  message: string;
+  bookingId?: string;
+}
+
+export interface ErrorResponse {
+  error: string;
+  message: string;
+}

@@ -48,6 +48,20 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 - `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
 - `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
 
+## Artifacts
+
+### `artifacts/harsh-tattoo-zone` — Harsh Tattoo Zone Website
+
+Dark-themed tattoo studio website. React + Vite frontend with:
+- Home page: hero, services, gallery, contact/map sections
+- Booking page: appointment form posting to `/api/bookings`
+- Google Maps embed for the studio address
+- Email notification to harshtattoozone77@gmail.com via Nodemailer (requires `GMAIL_APP_PASSWORD` secret)
+
+#### Env vars required
+- `GMAIL_USER` — set to harshtattoozone77@gmail.com (already set)
+- `GMAIL_APP_PASSWORD` — Gmail App Password (request from user)
+
 ## Packages
 
 ### `artifacts/api-server` (`@workspace/api-server`)

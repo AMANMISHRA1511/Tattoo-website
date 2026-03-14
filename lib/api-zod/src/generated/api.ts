@@ -14,3 +14,28 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary Create a booking appointment
+ */
+export const CreateBookingBody = zod.object({
+  name: zod.string().describe("Customer full name"),
+  phone: zod.string().describe("Customer phone number"),
+  email: zod.string().optional().describe("Customer email address"),
+  date: zod.string().describe("Preferred appointment date (YYYY-MM-DD)"),
+  time: zod.string().optional().describe("Preferred appointment time"),
+  tattooStyle: zod.string().describe("Type or style of tattoo"),
+  bodyPart: zod.string().optional().describe("Body part for the tattoo"),
+  size: zod.string().optional().describe("Approximate size of tattoo"),
+  description: zod.string().describe("Description of the tattoo design"),
+  referenceImage: zod
+    .string()
+    .optional()
+    .describe("Optional reference image URL or description"),
+});
+
+export const CreateBookingResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string(),
+  bookingId: zod.string().optional(),
+});

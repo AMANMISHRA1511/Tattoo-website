@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -10,6 +9,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: bookings
+    description: Booking operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,36 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /bookings:
+    post:
+      operationId: createBooking
+      tags: [bookings]
+      summary: Create a booking appointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBookingRequest"
+      responses:
+        "200":
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BookingResponse"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +64,64 @@ components:
           type: string
       required:
         - status
-
+    CreateBookingRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Customer full name
+        phone:
+          type: string
+          description: Customer phone number
+        email:
+          type: string
+          description: Customer email address
+        date:
+          type: string
+          description: Preferred appointment date (YYYY-MM-DD)
+        time:
+          type: string
+          description: Preferred appointment time
+        tattooStyle:
+          type: string
+          description: Type or style of tattoo
+        bodyPart:
+          type: string
+          description: Body part for the tattoo
+        size:
+          type: string
+          description: Approximate size of tattoo
+        description:
+          type: string
+          description: Description of the tattoo design
+        referenceImage:
+          type: string
+          description: Optional reference image URL or description
+      required:
+        - name
+        - phone
+        - date
+        - tattooStyle
+        - description
+    BookingResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        bookingId:
+          type: string
+      required:
+        - success
+        - message
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message

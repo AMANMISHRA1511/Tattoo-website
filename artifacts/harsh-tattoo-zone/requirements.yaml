@@ -1,0 +1,16 @@
+packages:
+  "framer-motion": "For premium smooth page transitions and scroll reveals"
+  "react-hook-form": "For robust booking form state management"
+  "@hookform/resolvers": "For Zod validation integration"
+
+images:
+  - path: "artifacts/harsh-tattoo-zone/public/images/hero-bg.png"
+    description: "Cinematic dramatic photography of a professional tattoo machine and ink caps resting on a dark metallic workstation, moody studio lighting, deep shadows, crimson red accent lighting, high end 8k"
+    aspect_ratio: "16:9"
+  - path: "artifacts/harsh-tattoo-zone/public/images/ink-texture.png"
+    description: "Abstract flowing ink in water, rich black and deep crimson, moody dramatic texture background, highly detailed"
+    aspect_ratio: "16:9"
+
+notes:
+  - Using generated API hooks from @workspace/api-client-react for bookings
+  - Dark mode enforced via CSS variables to match the moody ink/metal aesthetic
