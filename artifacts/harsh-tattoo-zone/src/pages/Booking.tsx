@@ -79,7 +79,7 @@ export default function Booking() {
         >
           <h1 className="font-serif text-5xl md:text-6xl text-white mb-6">BOOK APPOINTMENT</h1>
           <p className="text-zinc-400 text-lg max-w-2xl mx-auto font-light">
-            Ready to get inked? Fill out the details below. We are available all day. 
+            Ready to get inked? Fill out the details below. We are available <strong className="text-white">10 AM – 10 PM daily</strong>.
             Once received, we'll reach out to discuss your design and finalize your slot.
           </p>
         </motion.div>
@@ -123,7 +123,7 @@ export default function Booking() {
                 {errors.date && <p className="text-primary text-xs mt-2">{errors.date.message}</p>}
               </div>
               <div>
-                <label className={labelClass}>Preferred Time * (All day availability)</label>
+                <label className={labelClass}>Preferred Time * (10 AM – 10 PM)</label>
                 <input type="time" {...register("time")} className={inputClass} style={{ colorScheme: "dark" }} />
                 {errors.time && <p className="text-primary text-xs mt-2">{errors.time.message}</p>}
               </div>
