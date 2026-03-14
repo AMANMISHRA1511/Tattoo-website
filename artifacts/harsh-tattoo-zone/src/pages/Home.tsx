@@ -27,40 +27,24 @@ function WhatsAppIcon({ size = 24, className = "" }: { size?: number; className?
   );
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 const GALLERY_IMAGES = [
-  {
-    src: "https://images.unsplash.com/photo-1598371839696-5e5bb00b059f?q=80&w=900&auto=format&fit=crop",
-    label: "Blackwork Sleeve",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?q=80&w=900&auto=format&fit=crop",
-    label: "Geometric Design",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1560707854-fb9a10efa810?q=80&w=900&auto=format&fit=crop",
-    label: "Traditional Style",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1588602061214-7a91bfec7968?q=80&w=900&auto=format&fit=crop",
-    label: "Realism Portrait",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1621360841013-c76831f47f2d?q=80&w=900&auto=format&fit=crop",
-    label: "Fine Line Art",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1583002621008-8e6f1fbf0465?q=80&w=900&auto=format&fit=crop",
-    label: "Custom Design",
-  },
+  { src: `${BASE}instagram/photo_01.jpg`, label: "Custom Tattoo Work", postUrl: "https://www.instagram.com/p/DQErZ06Ek3-/" },
+  { src: `${BASE}instagram/photo_02.jpg`, label: "Tattoo Art", postUrl: "https://www.instagram.com/p/DNqNZYPS1Bq/" },
+  { src: `${BASE}instagram/photo_03.jpg`, label: "Studio Work", postUrl: "https://www.instagram.com/p/DLXaN_8S-F6/" },
+  { src: `${BASE}instagram/photo_04.jpg`, label: "Ink Design", postUrl: "https://www.instagram.com/p/DVtLv9nDHf-/" },
+  { src: `${BASE}instagram/photo_05.jpg`, label: "Custom Design", postUrl: "https://www.instagram.com/p/DVD9-K-DB-h/" },
+  { src: `${BASE}instagram/photo_06.jpg`, label: "Tattoo Art", postUrl: "https://www.instagram.com/p/DUniKIrkrm7/" },
 ];
 
-const INSTAGRAM_PREVIEW_IMAGES = [
-  "https://images.unsplash.com/photo-1519460183902-01fbb28a90a5?q=80&w=400&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=400&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?q=80&w=400&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1604881991720-f91add269bed?q=80&w=400&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1559628233-100c798642fd?q=80&w=400&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1612521564730-62fc7691cd85?q=80&w=400&auto=format&fit=crop",
+const INSTAGRAM_PREVIEW_PHOTOS = [
+  { src: `${BASE}instagram/photo_07.jpg`, postUrl: "https://www.instagram.com/p/DUdXDVWjPYj/" },
+  { src: `${BASE}instagram/photo_08.jpg`, postUrl: "https://www.instagram.com/p/DUVntqZjIqW/" },
+  { src: `${BASE}instagram/photo_09.jpg`, postUrl: "https://www.instagram.com/p/DUGDqnljP3L/" },
+  { src: `${BASE}instagram/photo_10.jpg`, postUrl: "https://www.instagram.com/p/DTz0mzFjKvJ/" },
+  { src: `${BASE}instagram/photo_11.jpg`, postUrl: "https://www.instagram.com/p/DTK25ssjC-z/" },
+  { src: `${BASE}instagram/photo_12.jpg`, postUrl: "https://www.instagram.com/p/DS7ZjI3DBKg/" },
 ];
 
 const TESTIMONIALS = [
