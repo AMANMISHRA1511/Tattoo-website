@@ -225,7 +225,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.7)_100%)]" />
         </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
+        <div className="relative z-10 w-full max-w-5xl mx-auto px-5 sm:px-8 text-center pt-24 md:pt-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -235,24 +235,24 @@ export default function Home() {
               initial={{ opacity: 0, letterSpacing: "0.2em" }}
               animate={{ opacity: 1, letterSpacing: "0.5em" }}
               transition={{ duration: 1, delay: 0.1 }}
-              className="inline-block text-primary text-xs font-bold tracking-[0.5em] uppercase mb-7"
+              className="inline-block text-primary text-[0.65rem] font-bold tracking-[0.4em] uppercase mb-6"
             >
               Welcome to the Zone
             </motion.span>
-            <h1 className="font-serif text-6xl md:text-8xl lg:text-9xl font-black text-white leading-none tracking-tight mb-8 drop-shadow-2xl">
+            <h1 className="font-serif text-[2.8rem] sm:text-6xl md:text-8xl lg:text-9xl font-black text-white leading-none tracking-tight mb-6 md:mb-8 drop-shadow-2xl">
               INK WITH{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-rose-500 to-rose-700">
                 SOUL
               </span>
             </h1>
-            <p className="text-zinc-300 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+            <p className="text-zinc-300 text-base md:text-xl max-w-2xl mx-auto mb-10 md:mb-12 font-light leading-relaxed px-2">
               Premium custom tattooing in Naigaon East. We turn your vision into
               timeless, masterful body art that demands attention.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
               <Link
                 href="/book"
-                className="group relative px-9 py-4 bg-primary text-white font-bold tracking-[0.2em] uppercase text-sm flex items-center gap-3 overflow-hidden rounded-lg shadow-[0_0_30px_rgba(225,29,72,0.3)] hover:shadow-[0_0_50px_rgba(225,29,72,0.5)] transition-all duration-300"
+                className="group relative px-8 py-4 bg-primary text-white font-bold tracking-[0.2em] uppercase text-sm flex items-center justify-center gap-3 overflow-hidden rounded-xl shadow-[0_0_30px_rgba(225,29,72,0.3)] hover:shadow-[0_0_50px_rgba(225,29,72,0.5)] transition-all duration-300"
               >
                 <span className="absolute inset-0 bg-white/15 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
                 <span className="relative z-10">Book Appointment</span>
@@ -262,7 +262,7 @@ export default function Home() {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="px-9 py-4 border border-white/20 text-white font-medium tracking-[0.2em] uppercase text-sm hover:border-white/50 hover:bg-white/5 transition-all duration-300 rounded-lg flex items-center gap-2"
+                className="px-8 py-4 border border-white/20 text-white font-medium tracking-[0.2em] uppercase text-sm hover:border-white/50 hover:bg-white/5 transition-all duration-300 rounded-xl flex items-center justify-center gap-2"
               >
                 <InstagramIcon size={17} />
                 @harshtattoozone
@@ -288,34 +288,34 @@ export default function Home() {
 
       {/* ── STATS BAR ── */}
       <section className="bg-[#0a0a0c] border-y border-white/5 py-8">
-        <div className="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div className="max-w-5xl mx-auto px-5 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
           {[
             { num: "500+", label: "Tattoos Done" },
-            { num: "8+", label: "Years of Experience" },
-            { num: "10 AM–10 PM", label: "Open Daily" },
+            { num: "8+", label: "Years Experience" },
+            { num: "10AM–10PM", label: "Open Daily" },
             { num: "100%", label: "Custom Designs" },
           ].map((stat) => (
-            <motion.div key={stat.label} {...fadeInUp}>
-              <p className="text-3xl font-serif font-black text-primary mb-1">{stat.num}</p>
-              <p className="text-xs text-zinc-500 tracking-widest uppercase">{stat.label}</p>
+            <motion.div key={stat.label} {...fadeInUp} className="flex flex-col items-center">
+              <p className="text-2xl sm:text-3xl font-serif font-black text-primary mb-1 leading-tight">{stat.num}</p>
+              <p className="text-[0.6rem] sm:text-xs text-zinc-500 tracking-widest uppercase">{stat.label}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* ── SERVICES ── */}
-      <section id="services" className="py-32 relative">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <motion.div {...fadeInUp} className="text-center mb-20">
+      <section id="services" className="py-20 md:py-32 relative">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12">
+          <motion.div {...fadeInUp} className="text-center mb-12 md:mb-20">
             <span className="text-primary text-xs font-bold tracking-[0.4em] uppercase">Our Expertise</span>
-            <h2 className="font-serif text-4xl md:text-5xl text-white mt-4">WHAT WE DO BEST</h2>
-            <p className="text-zinc-500 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white mt-4">WHAT WE DO BEST</h2>
+            <p className="text-zinc-500 mt-4 max-w-xl mx-auto text-sm leading-relaxed px-2">
               Every tattoo is a deeply personal piece. We specialize in a wide range of styles
               to bring your exact vision to life.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {SERVICES.map((svc, idx) => (
               <motion.div
                 key={svc.title}
@@ -355,12 +355,12 @@ export default function Home() {
       </section>
 
       {/* ── GALLERY ── */}
-      <section id="gallery" className="py-20 bg-[#050507]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <motion.div {...fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+      <section id="gallery" className="py-16 md:py-20 bg-[#050507]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-12">
+          <motion.div {...fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14 gap-4">
             <div>
               <span className="text-primary text-xs font-bold tracking-[0.4em] uppercase">Portfolio</span>
-              <h2 className="font-serif text-4xl md:text-5xl text-white mt-3">RECENT WORK</h2>
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white mt-3">RECENT WORK</h2>
             </div>
             <a
               href={INSTAGRAM_URL}
@@ -374,7 +374,7 @@ export default function Home() {
             </a>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
             {GALLERY_IMAGES.map((img, idx) => (
               <motion.button
                 key={idx}
