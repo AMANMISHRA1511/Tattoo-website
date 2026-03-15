@@ -151,10 +151,19 @@ function Lightbox({ images, index, onClose, onNext, onPrev }: {
           className="w-full h-full object-contain rounded-xl"
           style={{ maxHeight: "75vh" }}
         />
-        <div className="absolute bottom-0 left-0 right-0 text-center p-4">
+        <div className="absolute bottom-0 left-0 right-0 text-center p-4 flex items-center justify-center gap-3">
           <span className="inline-block bg-black/60 backdrop-blur-sm text-white text-sm px-4 py-2 rounded-full tracking-widest uppercase border border-white/10">
             {images[index].label}
           </span>
+          <a
+            href={images[index].postUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 bg-black/60 backdrop-blur-sm text-white text-xs px-4 py-2 rounded-full border border-white/10 hover:border-white/40 transition-colors"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <InstagramIcon size={13} /> View on Instagram
+          </a>
         </div>
         <button
           onClick={onClose}
@@ -433,19 +442,19 @@ export default function Home() {
             </a>
 
             <div className="mt-12 grid grid-cols-3 sm:grid-cols-6 gap-2 max-w-3xl mx-auto">
-              {INSTAGRAM_PREVIEW_IMAGES.map((img, i) => (
+              {INSTAGRAM_PREVIEW_PHOTOS.map((photo, i) => (
                 <a
                   key={i}
-                  href={INSTAGRAM_URL}
+                  href={photo.postUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="aspect-square rounded-xl overflow-hidden group relative border border-white/5 hover:border-white/30 transition-all duration-300"
                 >
                   <img
-                    src={img}
-                    alt="Instagram post"
+                    src={photo.src}
+                    alt={`Instagram post ${i + 1}`}
                     loading="lazy"
-                    className="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl">
                     <InstagramIcon size={18} className="text-white" />
@@ -453,7 +462,7 @@ export default function Home() {
                 </a>
               ))}
             </div>
-            <p className="text-zinc-600 text-xs mt-4 tracking-wide">Tap to view our Instagram</p>
+            <p className="text-zinc-600 text-xs mt-4 tracking-wide">Tap any photo to view it on Instagram</p>
           </motion.div>
         </div>
       </section>
