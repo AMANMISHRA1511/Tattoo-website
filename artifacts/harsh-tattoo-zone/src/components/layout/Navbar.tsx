@@ -1,9 +1,11 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Menu, X, Phone, MapPin, Clock } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const INSTAGRAM_URL = "https://www.instagram.com/harshtattoozone?igsh=Nm9kd2RweWZhcWlp";
+const WHATSAPP_URL = "https://wa.me/917559168449";
+const PHONE = "+91 75591 68449";
 
 function InstagramIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
   return (
@@ -13,141 +15,245 @@ function InstagramIcon({ size = 18, className = "" }: { size?: number; className
   );
 }
 
-function scrollToSection(id: string) {
-  const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+function WhatsAppIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
+  );
 }
 
 export function Navbar() {
   const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const isHome = location === "/";
 
-  const navLinks = [
-    { label: "Studio", action: () => isHome ? window.scrollTo({ top: 0, behavior: "smooth" }) : (window.location.href = "/") },
-    { label: "Services", action: () => isHome ? scrollToSection("services") : (window.location.href = "/#services") },
-    { label: "Gallery", action: () => isHome ? scrollToSection("gallery") : (window.location.href = "/#gallery") },
-    { label: "Instagram", action: () => window.open(INSTAGRAM_URL, "_blank") },
-    { label: "Contact", action: () => isHome ? scrollToSection("contact") : (window.location.href = "/#contact") },
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
+
+  const goToSection = useCallback((sectionId: string) => {
+    setMobileOpen(false);
+    const doScroll = () => {
+      if (sectionId === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const el = document.getElementById(sectionId);
+      if (el) {
+        const offset = 80;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    };
+    // Wait for menu close animation, then scroll
+    setTimeout(doScroll, 320);
+  }, []);
+
+  const handleNavClick = useCallback((sectionId: string) => {
+    if (isHome) {
+      goToSection(sectionId);
+    } else {
+      setMobileOpen(false);
+      const hash = sectionId === "top" ? "" : `#${sectionId}`;
+      window.location.href = `/${hash}`;
+    }
+  }, [isHome, goToSection]);
+
+  const navItems = [
+    { label: "Studio", section: "top" },
+    { label: "Services", section: "services" },
+    { label: "Gallery", section: "gallery" },
+    { label: "Contact", section: "contact" },
   ];
 
-  const closeMobile = () => setMobileMenuOpen(false);
-
   return (
-    <header
-      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
-        isScrolled
-          ? "bg-background/90 backdrop-blur-xl border-b border-white/5 py-3 shadow-2xl"
-          : "bg-transparent py-6"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-        {/* Logo */}
-        <Link href="/" className="group flex flex-col leading-none gap-0.5">
-          <span className="font-serif text-2xl md:text-3xl font-black tracking-[0.2em] text-white group-hover:text-primary transition-colors duration-300">
-            HARSH
-          </span>
-          <span className="text-[0.55rem] tracking-[0.45em] text-zinc-500 font-light uppercase">
-            Tattoo Zone
-          </span>
-        </Link>
+    <>
+      <header
+        className={`fixed top-0 w-full z-50 transition-all duration-500 ${
+          isScrolled || mobileOpen
+            ? "bg-[#080809]/95 backdrop-blur-xl border-b border-white/5 shadow-2xl py-3"
+            : "bg-transparent py-5"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 md:px-12 flex items-center justify-between">
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <button
-              key={link.label}
-              onClick={link.action}
-              className="px-4 py-2 text-xs tracking-[0.2em] uppercase font-medium text-zinc-400 hover:text-white transition-colors duration-200 rounded-md hover:bg-white/5 cursor-pointer"
-            >
-              {link.label}
-            </button>
-          ))}
-
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noreferrer"
-            title="Instagram @harshtattoozone"
-            className="ml-2 w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white transition-all duration-300"
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.background = "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLAnchorElement).style.background = "rgba(255,255,255,0.05)";
-            }}
-          >
-            <InstagramIcon size={16} />
-          </a>
-
-          <Link
-            href="/book"
-            className="ml-3 px-5 py-2.5 bg-primary text-white text-xs font-bold tracking-[0.2em] uppercase rounded-md hover:bg-rose-700 transition-all duration-300 shadow-[0_0_20px_rgba(225,29,72,0.2)] hover:shadow-[0_0_30px_rgba(225,29,72,0.4)]"
-          >
-            Book Now
+          {/* Logo */}
+          <Link href="/" onClick={() => handleNavClick("top")} className="flex flex-col leading-none">
+            <span className="font-serif text-xl md:text-2xl font-black tracking-[0.2em] text-white hover:text-primary transition-colors duration-300">
+              HARSH
+            </span>
+            <span className="text-[0.5rem] tracking-[0.45em] text-zinc-500 uppercase font-light">
+              Tattoo Zone
+            </span>
           </Link>
-        </nav>
 
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden w-10 h-10 flex items-center justify-center text-zinc-300 hover:text-white transition-colors rounded-lg hover:bg-white/5"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center gap-1">
+            {navItems.map((item) => (
+              <button
+                key={item.label}
+                onClick={() => handleNavClick(item.section)}
+                className="px-4 py-2 text-[0.7rem] tracking-[0.2em] uppercase font-semibold text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200 cursor-pointer"
+              >
+                {item.label}
+              </button>
+            ))}
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="px-4 py-2 text-[0.7rem] tracking-[0.2em] uppercase font-semibold text-zinc-400 hover:text-white rounded-lg hover:bg-white/5 transition-all duration-200"
+            >
+              Instagram
+            </a>
+            <div className="w-px h-5 bg-white/10 mx-2" />
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white transition-all duration-300"
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)"; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.05)"; }}
+            >
+              <InstagramIcon size={15} />
+            </a>
+            <Link
+              href="/book"
+              className="ml-2 px-5 py-2.5 bg-primary text-white text-[0.7rem] font-black tracking-[0.2em] uppercase rounded-lg hover:bg-rose-700 transition-all duration-300 shadow-[0_0_20px_rgba(225,29,72,0.25)] hover:shadow-[0_0_30px_rgba(225,29,72,0.45)]"
+            >
+              Book Now
+            </Link>
+          </nav>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden overflow-hidden bg-[#080809] border-t border-white/5 shadow-2xl"
+          {/* Mobile hamburger */}
+          <button
+            className="md:hidden relative z-10 w-10 h-10 flex items-center justify-center text-white rounded-lg"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
-            <div className="flex flex-col px-6 py-8 gap-2">
-              {navLinks.map((link) => (
-                <button
-                  key={link.label}
-                  onClick={() => { link.action(); closeMobile(); }}
-                  className="text-left py-3 px-4 text-sm tracking-[0.2em] uppercase text-zinc-400 hover:text-white hover:bg-white/5 transition-all rounded-lg cursor-pointer"
+            <AnimatePresence mode="wait" initial={false}>
+              {mobileOpen ? (
+                <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}>
+                  <X size={22} />
+                </motion.span>
+              ) : (
+                <motion.span key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.18 }}>
+                  <Menu size={22} />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
+        </div>
+      </header>
+
+      {/* Full-screen Mobile Menu Overlay */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 md:hidden"
+            style={{ background: "rgba(4,4,5,0.98)" }}
+          >
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "tween", duration: 0.28, ease: "easeInOut" }}
+              className="absolute inset-0 flex flex-col"
+            >
+              {/* Header space */}
+              <div className="h-16" />
+
+              {/* Nav links */}
+              <nav className="flex-1 flex flex-col justify-center px-8 gap-1">
+                {navItems.map((item, i) => (
+                  <motion.button
+                    key={item.label}
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 + i * 0.06, duration: 0.25 }}
+                    onClick={() => handleNavClick(item.section)}
+                    className="text-left py-4 text-2xl font-serif font-bold text-zinc-300 hover:text-white hover:pl-3 transition-all duration-200 border-b border-white/5 cursor-pointer"
+                  >
+                    {item.label}
+                  </motion.button>
+                ))}
+                <motion.a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 + navItems.length * 0.06, duration: 0.25 }}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 py-4 text-2xl font-serif font-bold text-zinc-300 hover:text-white hover:pl-3 transition-all duration-200 border-b border-white/5"
                 >
-                  {link.label}
-                </button>
-              ))}
-              <div className="h-px bg-white/5 my-3" />
-              <Link
-                href="/book"
-                onClick={closeMobile}
-                className="text-center py-4 bg-primary text-white text-sm font-bold tracking-[0.2em] uppercase rounded-xl hover:bg-rose-700 transition-all duration-300"
+                  <InstagramIcon size={20} /> Instagram
+                </motion.a>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35, duration: 0.3 }}
+                  className="pt-8 space-y-3"
+                >
+                  <Link
+                    href="/book"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-center w-full py-4 bg-primary text-white text-sm font-black tracking-[0.25em] uppercase rounded-2xl hover:bg-rose-700 transition-all duration-300 shadow-[0_0_30px_rgba(225,29,72,0.3)]"
+                  >
+                    Book Appointment
+                  </Link>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-center gap-2 w-full py-4 border border-[#25D366]/40 text-[#25D366] text-sm font-bold tracking-[0.15em] uppercase rounded-2xl hover:bg-[#25D366] hover:text-white transition-all duration-300"
+                  >
+                    <WhatsAppIcon size={18} /> WhatsApp Us
+                  </a>
+                </motion.div>
+              </nav>
+
+              {/* Footer info */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4, duration: 0.3 }}
+                className="px-8 pb-10 space-y-3"
               >
-                Book Appointment
-              </Link>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                onClick={closeMobile}
-                className="flex items-center justify-center gap-2 py-3 text-zinc-500 hover:text-white text-xs tracking-widest uppercase transition-colors"
-              >
-                <InstagramIcon size={14} /> @harshtattoozone
-              </a>
-            </div>
+                <div className="h-px bg-white/5 mb-5" />
+                <div className="flex items-center gap-2.5 text-zinc-600 text-xs">
+                  <Clock size={13} className="text-primary shrink-0" />
+                  Open Daily: 10 AM – 10 PM
+                </div>
+                <a href="tel:+917559168449" className="flex items-center gap-2.5 text-zinc-600 text-xs hover:text-white transition-colors">
+                  <Phone size={13} className="text-primary shrink-0" /> {PHONE}
+                </a>
+                <div className="flex items-start gap-2.5 text-zinc-600 text-xs">
+                  <MapPin size={13} className="text-primary shrink-0 mt-0.5" />
+                  Naigaon East, Vasai-Virar, Maharashtra
+                </div>
+              </motion.div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
